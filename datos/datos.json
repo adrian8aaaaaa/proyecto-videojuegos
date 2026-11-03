@@ -1,0 +1,52 @@
+[
+    {
+        "id": 1,
+        "nombre": "The Legend of Zelda: Tears of the Kingdom",
+        "categoria": "Aventura",
+        "precio": 1399.00,
+        "descripcion": "Explora los cielos y las profundidades de Hyrule en esta épica aventura.",
+        "imagen": "zelda.jpg",
+        "stock": 15,
+        "plataforma": "Nintendo Switch"
+    },
+    {
+        "id": 2,
+        "nombre": "Elden Ring",
+        "categoria": "RPG",
+        "precio": 1199.00,
+        "descripcion": "Aventúrate en las Tierras Intermedias en un mundo abierto desafiante.",
+        "imagen": "elden-ring.jpg",
+        "stock": 10,
+        "plataforma": "PlayStation 5 / Xbox / PC"
+    },
+    {
+        "id": 3,
+        "nombre": "Super Mario Bros. Wonder",
+        "categoria": "Plataformas",
+        "precio": 1299.00,
+        "descripcion": "Disfruta de la clásica jugabilidad de Mario con sorpresas del reino flor.",
+        "imagen": "mario.jpg",
+        "stock": 20,
+        "plataforma": "Nintendo Switch"
+    },
+    {
+        "id": 4,
+        "nombre": "God of War Ragnarök",
+        "categoria": "Acción",
+        "precio": 1249.00,
+        "descripcion": "Acompaña a Kratos y Atreus en su viaje a través de los Nueve Reinos.",
+        "imagen": "god-of-war.jpg",
+        "stock": 8,
+        "plataforma": "PlayStation 5"
+    },
+    {
+        "id": 5,
+        "nombre": "Halo Infinite",
+        "categoria": "Disparos",
+        "precio": 999.00,
+        "descripcion": "El Master Chief regresa para salvar a la humanidad en Zeta Halo.",
+        "imagen": "halo.jpg",
+        "stock": 12,
+        "plataforma": "Xbox Series X / PC"
+    }
+]
