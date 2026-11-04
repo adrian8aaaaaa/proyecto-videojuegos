@@ -1,9 +1,26 @@
+<?php
+$id = isset($_GET['id']) ? (int)$_GET['id'] : 1;
+$json = file_get_contents('../datos/datos.json');
+$juegos = json_decode($json, true);
+
+$juegoSeleccionado = null;
+foreach ($juegos as $juego) {
+    if ($juego['id'] === $id) {
+        $juegoSeleccionado = $juego;
+        break;
+    }
+}
+
+if (!$juegoSeleccionado) {
+    $juegoSeleccionado = $juegos[0];
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gaming Tec - Detalle del Juego</title>
+    <title><?php echo htmlspecialchars($juegoSeleccionado['titulo']); ?> - Gaming Tec</title>
     <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
@@ -12,29 +29,27 @@
         <nav>
             <a href="index.php" class="nav-link">Inicio</a>
             <a href="juegos.php" class="nav-link">Catálogo</a>
+            <a href="alta-juego.php" class="nav-link">Agregar Juego</a>
             <a href="contacto.php" class="nav-link">Contacto</a>
         </nav>
     </header>
 
     <main>
-        <h2>Detalle del Producto</h2>
-        
-        <article class="card-producto">
-            <div>
-                <span class="badge">Aventura</span>
-                <h3 class="card-title">The Legend of Zelda: Tears of the Kingdom</h3>
-                <p class="card-price">$1,399.00 MXN</p>
-                <p><strong>Plataforma:</strong> Nintendo Switch</p>
-                <p><strong>Descripción:</strong> Explora los cielos y las profundidades de Hyrule en esta épica aventura.</p>
-                <p><strong>Stock disponible:</strong> 15 unidades</p>
+        <div class="card-producto" style="max-width: 700px; margin: 0 auto;">
+            <img src="<?php echo htmlspecialchars($juegoSeleccionado['imagen']); ?>" alt="<?php echo htmlspecialchars($juegoSeleccionado['titulo']); ?>" class="card-img-large">
+            <span class="badge"><?php echo htmlspecialchars($juegoSeleccionado['categoria']); ?></span>
+            <h2 style="margin: 0.5rem 0;"><?php echo htmlspecialchars($juegoSeleccionado['titulo']); ?></h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;"><?php echo htmlspecialchars($juegoSeleccionado['descripcion']); ?></p>
+            <p class="card-price">$<?php echo number_format($juegoSeleccionado['precio'], 2); ?></p>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <a href="#" class="btn-primary">Comprar Ahora</a>
+                <a href="juegos.php" class="btn-secondary">Volver al Catálogo</a>
             </div>
-            <br>
-            <a href="juegos.php" class="btn-secondary">← Volver al catálogo</a>
-        </article>
+        </div>
     </main>
 
     <footer>
-        <p>&copy; 2026 Gaming Tec. Todos los derechos reservados.</p>
+        <p>&copy; 2026 Gaming Tec - Todos los derechos reservados.</p>
     </footer>
 </body>
 </html>
