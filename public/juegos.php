@@ -15,7 +15,7 @@ $juegos = json_decode($json, true);
         <h1>Gaming Tec</h1>
         <nav>
             <a href="index.php" class="nav-link">Inicio</a>
-            <a href="juegos.php" class="nav-link">Catálogo</a>
+            <a href="juegos.php" class="nav-link active">Catálogo</a>
             <a href="alta-juego.php" class="nav-link">Agregar Juego</a>
             <a href="contacto.php" class="nav-link">Contacto</a>
         </nav>
@@ -26,11 +26,15 @@ $juegos = json_decode($json, true);
         <div class="grid">
             <?php foreach ($juegos as $juego): ?>
                 <article class="card-producto">
-                    <img src="<?php echo htmlspecialchars($juego['imagen']); ?>" alt="<?php echo htmlspecialchars($juego['titulo']); ?>" class="card-img">
-                    <span class="badge"><?php echo htmlspecialchars($juego['categoria']); ?></span>
-                    <h3 class="card-title"><?php echo htmlspecialchars($juego['titulo']); ?></h3>
-                    <p class="card-price">$<?php echo number_format($juego['precio'], 2); ?></p>
-                    <a href="juego-detalle.php?id=<?php echo $juego['id']; ?>" class="btn-primary">Ver detalle</a>
+                    <div>
+                        <img src="<?php echo htmlspecialchars($juego['imagen']); ?>" alt="<?php echo htmlspecialchars($juego['titulo']); ?>" class="card-img">
+                        <span class="badge"><?php echo htmlspecialchars($juego['categoria']); ?></span>
+                        <h3 class="card-title"><?php echo htmlspecialchars($juego['titulo']); ?></h3>
+                    </div>
+                    <div>
+                        <p class="card-price">$<?php echo number_format($juego['precio'], 2); ?></p>
+                        <a href="juego-detalle.php?id=<?php echo $juego['id']; ?>" class="btn-primary" style="display: block;">Ver detalle</a>
+                    </div>
                 </article>
             <?php endforeach; ?>
         </div>

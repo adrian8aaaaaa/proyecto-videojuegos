@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alta de Juego - Gaming Tec</title>
+    <title>Agregar Juego - Gaming Tec</title>
     <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
@@ -12,22 +12,22 @@
         <nav>
             <a href="index.php" class="nav-link">Inicio</a>
             <a href="juegos.php" class="nav-link">Catálogo</a>
-            <a href="alta-juego.php" class="nav-link">Agregar Juego</a>
+            <a href="alta-juego.php" class="nav-link active">Agregar Juego</a>
             <a href="contacto.php" class="nav-link">Contacto</a>
         </nav>
     </header>
 
     <main>
-        <h2>Registrar Nuevo Videojuego</h2>
+        <h2 style="text-align: center; margin-bottom: 2rem;">Registrar Nuevo Videojuego</h2>
         <form action="#" method="POST">
             <div class="form-group">
                 <label for="titulo">Título del Juego</label>
-                <input type="text" id="titulo" name="titulo" class="form-control" placeholder="Ej. Halo Infinite" required>
+                <input type="text" id="titulo" name="titulo" class="form-control" placeholder="Ej. Cyberpunk 2077" required>
             </div>
             
             <div class="form-group">
                 <label for="categoria">Categoría</label>
-                <input type="text" id="categoria" name="categoria" class="form-control" placeholder="Ej. Shooter / Acción" required>
+                <input type="text" id="categoria" name="categoria" class="form-control" placeholder="Ej. RPG / Acción" required>
             </div>
             
             <div class="form-group">
@@ -42,7 +42,7 @@
             
             <div class="form-group">
                 <label for="descripcion">Descripción</label>
-                <textarea id="descripcion" name="descripcion" class="form-control" rows="4" placeholder="Escribe detalles del juego..." required></textarea>
+                <textarea id="descripcion" name="descripcion" class="form-control" rows="4" placeholder="Escribe la descripción del videojuego..." required></textarea>
             </div>
             
             <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Guardar Juego</button>
