@@ -1,6 +1,11 @@
 <?php
-$json = file_get_contents('../datos/datos.json');
-$juegos = json_decode($json, true);
+declare(strict_types=1);
+
+require_once __DIR__ . '/../src/datos/RepositorioJuegos.php';
+require_once __DIR__ . '/../src/utilidades/vistas.php';
+
+$repositorio = new RepositorioJuegos(__DIR__ . '/../datos/datos.json');
+$juegos = $repositorio->obtenerTodos();
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -13,9 +18,9 @@ $juegos = json_decode($json, true);
 <body>
     <header>
         <h1>Gaming Tec</h1>
-        <nav>
+        <nav aria-label="Navegación principal">
             <a href="index.php" class="nav-link">Inicio</a>
-            <a href="juegos.php" class="nav-link active">Catálogo</a>
+            <a href="juegos.php" class="nav-link active" aria-current="page">Catálogo</a>
             <a href="alta-juego.php" class="nav-link">Agregar Juego</a>
             <a href="contacto.php" class="nav-link">Contacto</a>
         </nav>
@@ -25,17 +30,7 @@ $juegos = json_decode($json, true);
         <h2>Catálogo de Videojuegos</h2>
         <div class="grid">
             <?php foreach ($juegos as $juego): ?>
-                <article class="card-producto">
-                    <div>
-                        <img src="<?php echo htmlspecialchars($juego['imagen']); ?>" alt="<?php echo htmlspecialchars($juego['titulo']); ?>" class="card-img">
-                        <span class="badge"><?php echo htmlspecialchars($juego['categoria']); ?></span>
-                        <h3 class="card-title"><?php echo htmlspecialchars($juego['titulo']); ?></h3>
-                    </div>
-                    <div>
-                        <p class="card-price">$<?php echo number_format($juego['precio'], 2); ?></p>
-                        <a href="juego-detalle.php?id=<?php echo $juego['id']; ?>" class="btn-primary" style="display: block;">Ver detalle</a>
-                    </div>
-                </article>
+                <?php mostrarTarjetaJuego($juego, 3); ?>
             <?php endforeach; ?>
         </div>
     </main>

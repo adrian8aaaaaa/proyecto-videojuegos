@@ -5,6 +5,7 @@
         "categoria": "RPG / Acción",
         "precio": 59.99,
         "descripcion": "Un RPG de acción y aventura ambientado en Night City, una megalópolis obsesionada con el poder, el glamour y la modificación corporal.",
+        "stock": 12,
         "imagen": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80"
     },
     {
@@ -13,6 +14,7 @@
         "categoria": "Souls-like / RPG",
         "precio": 69.99,
         "descripcion": "Un fascinante mundo abierto lleno de peligros, jefes imponentes y secretos por descubrir en las Tierras Intermedias.",
+        "stock": 8,
         "imagen": "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80"
     },
     {
@@ -21,6 +23,34 @@
         "categoria": "Acción / Aventura",
         "precio": 69.99,
         "descripcion": "Acompáñale a Kratos y Atreus en un viaje mítico a través de los Nueve Reinos en busca de respuestas antes del Ragnarök.",
+        "stock": 5,
         "imagen": "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+        "id": 4,
+        "titulo": "The Witcher 3: Wild Hunt",
+        "categoria": "RPG / Acción",
+        "precio": 39.99,
+        "descripcion": "Caza monstruos a sueldo en un continente devastado por la guerra y repleto de contratos, decisiones y aventuras.",
+        "stock": 0,
+        "imagen": "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+        "id": 5,
+        "titulo": "Hades II",
+        "categoria": "Acción / Aventura",
+        "precio": 29.99,
+        "descripcion": "Enfréntate a las fuerzas del Titán del Tiempo en una aventura roguelike de acción rápida inspirada en la mitología griega.",
+        "stock": 15,
+        "imagen": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+        "id": 6,
+        "titulo": "Dark Souls III",
+        "categoria": "Souls-like / RPG",
+        "precio": 49.99,
+        "descripcion": "Explora un mundo en ruinas y pon a prueba tu precisión contra jefes implacables en un entorno de fantasía oscura.",
+        "stock": 6,
+        "imagen": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80"
     }
 ]

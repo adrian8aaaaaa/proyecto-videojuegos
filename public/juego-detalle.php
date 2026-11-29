@@ -1,18 +1,20 @@
 <?php
-$id = isset($_GET['id']) ? (int)$_GET['id'] : 1;
-$json = file_get_contents('../datos/datos.json');
-$juegos = json_decode($json, true);
+declare(strict_types=1);
 
-$juegoSeleccionado = null;
-foreach ($juegos as $juego) {
-    if ($juego['id'] === $id) {
-        $juegoSeleccionado = $juego;
-        break;
-    }
-}
+require_once __DIR__ . '/../src/datos/RepositorioJuegos.php';
+require_once __DIR__ . '/../src/utilidades/vistas.php';
 
-if (!$juegoSeleccionado) {
-    $juegoSeleccionado = $juegos[0];
+$repositorio = new RepositorioJuegos(__DIR__ . '/../datos/datos.json');
+$idSolicitado = (int) filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
+
+$juegoEncontrado = true;
+$juego = null;
+
+try {
+    $juego = $repositorio->buscarPorId($idSolicitado);
+} catch (OutOfBoundsException $error) {
+    $juegoEncontrado = false;
+    http_response_code(404);
 }
 ?>
 <!DOCTYPE html>
@@ -20,13 +22,13 @@ if (!$juegoSeleccionado) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo htmlspecialchars($juegoSeleccionado['titulo']); ?> - Gaming Tec</title>
+    <title><?= $juegoEncontrado ? escapar($juego->obtenerTitulo()) : 'Juego no encontrado' ?> - Gaming Tec</title>
     <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
     <header>
         <h1>Gaming Tec</h1>
-        <nav>
+        <nav aria-label="Navegación principal">
             <a href="index.php" class="nav-link">Inicio</a>
             <a href="juegos.php" class="nav-link">Catálogo</a>
             <a href="alta-juego.php" class="nav-link">Agregar Juego</a>
@@ -35,17 +37,28 @@ if (!$juegoSeleccionado) {
     </header>
 
     <main>
-        <div class="card-producto" style="max-width: 750px; margin: 0 auto;">
-            <img src="<?php echo htmlspecialchars($juegoSeleccionado['imagen']); ?>" alt="<?php echo htmlspecialchars($juegoSeleccionado['titulo']); ?>" class="card-img-large">
-            <span class="badge"><?php echo htmlspecialchars($juegoSeleccionado['categoria']); ?></span>
-            <h2 style="font-size: 2rem; margin: 0.5rem 0;"><?php echo htmlspecialchars($juegoSeleccionado['titulo']); ?></h2>
-            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.05rem;"><?php echo htmlspecialchars($juegoSeleccionado['descripcion']); ?></p>
-            <p class="card-price" style="font-size: 2rem;">$<?php echo number_format($juegoSeleccionado['precio'], 2); ?></p>
-            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-                <a href="#" class="btn-primary" style="flex: 1;">Comprar Ahora</a>
-                <a href="juegos.php" class="btn-secondary" style="flex: 1;">Volver al Catálogo</a>
+        <?php if ($juegoEncontrado && $juego !== null): ?>
+            <div class="card-producto detalle-card">
+                <img src="<?= escapar($juego->obtenerImagen()) ?>" alt="Portada de <?= escapar($juego->obtenerTitulo()) ?>" class="card-img-large">
+                <span class="badge"><?= escapar($juego->obtenerCategoria()->obtenerNombre()) ?></span>
+                <h2 class="detalle-titulo"><?= escapar($juego->obtenerTitulo()) ?></h2>
+                <p class="detalle-descripcion"><?= escapar($juego->obtenerDescripcion()) ?></p>
+                <p class="card-price detalle-precio"><?= escapar($juego->obtenerPrecioFormateado()) ?></p>
+                <?php mostrarDisponibilidad($juego); ?>
+                <div class="acciones-detalle">
+                    <a href="#" class="btn-primary">Comprar Ahora</a>
+                    <a href="juegos.php" class="btn-secondary">Volver al Catálogo</a>
+                </div>
             </div>
-        </div>
+        <?php else: ?>
+            <div class="card-producto detalle-card">
+                <h2 class="detalle-titulo">Juego no encontrado</h2>
+                <p class="detalle-descripcion">El videojuego que buscas no existe o el identificador solicitado no es válido.</p>
+                <div class="acciones-detalle">
+                    <a href="juegos.php" class="btn-primary">Volver al Catálogo</a>
+                </div>
+            </div>
+        <?php endif; ?>
     </main>
 
     <footer>
