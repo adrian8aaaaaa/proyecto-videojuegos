@@ -8,3 +8,5 @@ Thumbs.db
 
 # Bitácoras y temporales
 *.log
+dev/adminer.php
+src/config/conexion.php
